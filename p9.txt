@@ -1,0 +1,34 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load Titanic dataset
+df = sns.load_dataset('titanic')
+
+# Display dataset
+print(df.head())
+
+# Dataset information
+print(df.info())
+
+# Missing values
+print(df.isnull().sum())
+
+# Create boxplot
+plt.figure(figsize=(10,6))
+
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=df
+)
+
+plt.title("Age Distribution by Gender and Survival")
+
+plt.xlabel("Gender")
+
+plt.ylabel("Age")
+
+plt.show()

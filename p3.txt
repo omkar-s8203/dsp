@@ -1,0 +1,63 @@
+# Import Libraries
+import pandas as pd
+import numpy as np
+
+# Load Dataset
+df = pd.read_csv("Iris.csv")
+
+# Display Dataset
+print("First 5 Rows:")
+print(df.head())
+
+# Dataset Info
+print("\nDataset Information:")
+print(df.info())
+
+# Group By Species
+grouped_data = df.groupby('Species')
+
+# Mean
+print("\nMean:")
+print(grouped_data.mean(numeric_only=True))
+
+# Median
+print("\nMedian:")
+print(grouped_data.median(numeric_only=True))
+
+# Minimum
+print("\nMinimum:")
+print(grouped_data.min(numeric_only=True))
+
+# Maximum
+print("\nMaximum:")
+print(grouped_data.max(numeric_only=True))
+
+# Standard Deviation
+print("\nStandard Deviation:")
+print(grouped_data.std(numeric_only=True))
+
+# Create Lists
+setosa = df[df['Species'] == 'Iris-setosa']['SepalLengthCm'].tolist()
+
+versicolor = df[df['Species'] == 'Iris-versicolor']['SepalLengthCm'].tolist()
+
+virginica = df[df['Species'] == 'Iris-virginica']['SepalLengthCm'].tolist()
+
+print("\nSetosa List:")
+print(setosa)
+
+print("\nVersicolor List:")
+print(versicolor)
+
+print("\nVirginica List:")
+print(virginica)
+
+# Statistical Summary of Each Species
+print("\nIris-setosa Statistics:")
+print(df[df['Species']=='Iris-setosa'].describe())
+
+print("\nIris-versicolor Statistics:")
+print(df[df['Species']=='Iris-versicolor'].describe())
+
+print("\nIris-virginica Statistics:")
+print(df[df['Species']=='Iris-virginica'].describe())

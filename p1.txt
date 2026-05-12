@@ -1,0 +1,42 @@
+# Import Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load Dataset
+df = pd.read_csv("Titanic-Dataset.csv")
+
+# Display first 5 rows
+print("First 5 Rows:")
+print(df.head())
+
+# Check Missing Values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Statistical Summary
+print("\nStatistical Summary:")
+print(df.describe())
+
+# Dataset Shape
+print("\nDataset Shape:")
+print(df.shape)
+
+# Data Types
+print("\nData Types:")
+print(df.dtypes)
+
+# Convert datatype
+df['Survived'] = df['Survived'].astype('category')
+
+# Normalize Age column
+df['Age_Normalized'] = (df['Age'] - df['Age'].min()) / \
+                       (df['Age'].max() - df['Age'].min())
+
+# Convert categorical variable to numeric
+df['Sex'] = df['Sex'].map({'male': 0, 'female': 1})
+
+# Final Dataset
+print("\nUpdated Dataset:")
+print(df.head())

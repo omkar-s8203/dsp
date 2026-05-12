@@ -1,0 +1,71 @@
+# Import Libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Create Dataset
+data = {
+    'Student_ID': [1,2,3,4,5,6,7,8,9,10],
+    'Name': ['Amit','Priya','Rahul','Sneha','Karan',
+             'Pooja','Rohan','Neha','Arjun','Simran'],
+    'Maths': [85, 90, np.nan, 35, 95, 88, 500, 76, 84, 91],
+    'Science': [78, 85, 89, np.nan, 92, 87, 95, 79, -10, 88],
+    'English': [80, 76, 88, 70, 91, 85, 89, 72, 81, np.nan],
+    'Attendance': [90, 85, 88, 92, 95, np.nan, 98, 80, 85, 89]
+}
+
+df = pd.DataFrame(data)
+
+# Display Dataset
+print("Original Dataset:")
+print(df)
+
+# Check Missing Values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Fill Missing Values
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+# Fix Inconsistencies
+df.loc[df['Science'] < 0, 'Science'] = np.nan
+df.loc[df['Maths'] > 100, 'Maths'] = np.nan
+
+# Fill Again
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+# Boxplot
+plt.figure(figsize=(8,5))
+sns.boxplot(data=df[['Maths','Science','English']])
+plt.title("Boxplot")
+plt.show()
+
+# IQR Method
+Q1 = df['Maths'].quantile(0.25)
+Q3 = df['Maths'].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+# Remove Outliers
+df = df[(df['Maths'] >= lower) & (df['Maths'] <= upper)]
+
+# Log Transformation
+df['Attendance_Log'] = np.log(df['Attendance'] + 1)
+
+# Final Dataset
+print("\nProcessed Dataset:")
+print(df)
+
+# Histogram Before Transformation
+plt.hist(df['Attendance'])
+plt.title("Attendance Before Transformation")
+plt.show()
+
+# Histogram After Transformation
+plt.hist(df['Attendance_Log'])
+plt.title("Attendance After Transformation")
+plt.show()

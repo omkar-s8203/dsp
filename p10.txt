@@ -1,0 +1,65 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load dataset
+df = pd.read_csv("Iris.csv")
+
+# Display dataset
+print(df.head())
+
+# Dataset information
+print(df.info())
+
+# Missing values
+print(df.isnull().sum())
+
+# Data types
+print(df.dtypes)
+
+# Histograms
+df.hist(figsize=(10,8),
+        bins=20)
+
+plt.suptitle("Histogram of Iris Features")
+
+plt.show()
+
+# Individual histogram
+plt.figure(figsize=(6,4))
+
+plt.hist(df['SepalLengthCm'],
+         bins=20)
+
+plt.title("Sepal Length Distribution")
+
+plt.xlabel("Sepal Length")
+
+plt.ylabel("Frequency")
+
+plt.show()
+
+# Boxplot for all features
+plt.figure(figsize=(10,6))
+
+sns.boxplot(data=df.iloc[:,1:5])
+
+plt.title("Boxplot of Iris Features")
+
+plt.show()
+
+# Individual boxplot
+plt.figure(figsize=(6,4))
+
+sns.boxplot(y=df['PetalWidthCm'])
+
+plt.title("Boxplot of Petal Width")
+
+plt.show()
+
+# Pairplot
+sns.pairplot(df,
+             hue='Species')
+
+plt.show()

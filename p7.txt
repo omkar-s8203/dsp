@@ -1,0 +1,89 @@
+import nltk
+import pandas as pd
+
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer
+from nltk.stem import WordNetLemmatizer
+from nltk import pos_tag
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Download resources
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('wordnet')
+
+# Sample document
+document = """
+Text analytics is the process of converting unstructured text data
+into meaningful information.
+"""
+
+# Tokenization
+tokens = word_tokenize(document)
+
+print("Tokens:")
+print(tokens)
+
+# POS Tagging
+pos_tags = pos_tag(tokens)
+
+print("\nPOS Tags:")
+print(pos_tags)
+
+# Stopwords removal
+stop_words = set(stopwords.words('english'))
+
+filtered_words = []
+
+for word in tokens:
+    if word.lower() not in stop_words:
+        filtered_words.append(word)
+
+print("\nFiltered Words:")
+print(filtered_words)
+
+# Stemming
+stemmer = PorterStemmer()
+
+stemmed_words = []
+
+for word in filtered_words:
+    stemmed_words.append(stemmer.stem(word))
+
+print("\nStemmed Words:")
+print(stemmed_words)
+
+# Lemmatization
+lemmatizer = WordNetLemmatizer()
+
+lemmatized_words = []
+
+for word in filtered_words:
+    lemmatized_words.append(lemmatizer.lemmatize(word))
+
+print("\nLemmatized Words:")
+print(lemmatized_words)
+
+# TF-IDF
+documents = [
+    "Text analytics is useful for business.",
+    "Businesses use text analytics for customer reviews.",
+    "Text mining and analytics help organizations."
+]
+
+vectorizer = TfidfVectorizer()
+
+tfidf_matrix = vectorizer.fit_transform(documents)
+
+feature_names = vectorizer.get_feature_names_out()
+
+tfidf_df = pd.DataFrame(
+    tfidf_matrix.toarray(),
+    columns=feature_names
+)
+
+print("\nTF-IDF Matrix:")
+print(tfidf_df)
